@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --strata-bg: #DAD4BB;
+  --strata-bg-elevated: #D1CBAF;
+  --strata-bg-panel: #E1DBC4;
+  --strata-bg-hover: #C8C2A5;
+  --strata-ink: #4E4B42;
+  --strata-ink-muted: #726D5E;
+  --strata-ink-inverse: #DAD4BB;
+  --strata-accent-fill: #4E4B42;
+  --strata-border: #A8A28A;
+  --strata-border-strong: #4E4B42;
+  --strata-grid-line: rgba(78, 75, 66, 0.055);
+  --strata-scanline: rgba(78, 75, 66, 0.025);
+  --strata-danger: #C44A39;
+  --strata-warning: #A67C37;
+  --strata-nominal: #5C6F50;
+  --strata-highlight: #B89F5D;
+  --strata-shadow: rgba(78, 75, 66, 0.14);
+}
+
+.dark {
+  --strata-bg: #1C1B18;
+  --strata-bg-elevated: #24221E;
+  --strata-bg-panel: #2B2823;
+  --strata-bg-hover: #35322B;
+  --strata-ink: #DAD4BB;
+  --strata-ink-muted: #9D9783;
+  --strata-ink-inverse: #1C1B18;
+  --strata-accent-fill: #DAD4BB;
+  --strata-border: #3E3B33;
+  --strata-border-strong: #DAD4BB;
+  --strata-grid-line: rgba(218, 212, 187, 0.045);
+  --strata-scanline: rgba(218, 212, 187, 0.02);
+  --strata-danger: #D96554;
+  --strata-warning: #C99C4D;
+  --strata-nominal: #7E966E;
+  --strata-highlight: #C8B06E;
+  --strata-shadow: rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--strata-bg);
+    color: var(--strata-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--strata-bg);
+    color: var(--strata-ink);
+    background-image:
+      linear-gradient(to right, var(--strata-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--strata-grid-line) 1px, transparent 1px),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        var(--strata-scanline) 3px,
+        var(--strata-scanline) 4px
+      );
+    background-size: 32px 32px, 32px 32px, 100% 4px;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Archivo', 'Manrope', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Left-to-Right Ink Sweep (Compositor-Only scaleX) */
+.strata-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.strata-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--strata-accent-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.strata-sweep:hover::before,
+.strata-sweep:focus-visible::before,
+.strata-sweep[data-active="true"]::before {
+  transform: scaleX(1);
+}
+
+.strata-sweep:hover,
+.strata-sweep:focus-visible,
+.strata-sweep[data-active="true"] {
+  color: var(--strata-ink-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strata-sweep::before,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--strata-bg-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--strata-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--strata-ink);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Strata UI Kit",
+  "description": "Portable tactical UI design system, interactive component workbench, and multi-platform theme bundle for Web, Linux Qt/GTK4, Godot, and C++.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
