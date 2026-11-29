@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/logo.svg" alt="Strata UI Kit Logo" width="320" />
+</p>
+
 # Strata UI Kit — Multi-Platform Tactical Design System & Theme Bundle
 
 [![React](https://img.shields.io/badge/React_19-TypeScript-blue?style=flat-square)](https://react.dev/)
@@ -12,7 +16,7 @@
 ## 🏛️ Core Design Philosophy
 
 - **Zero-Radius Geometry**: Sharp `0px` border-radius framing and crisp `1px` hairline structural grid borders.
-- **Ink Sweep Motion**: Signature compositor-only `transform: scaleX()` left-to-right ink curtain curtain sweep on hover and focus within `140ms` (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Ink Sweep Motion**: Signature compositor-only `transform: scaleX()` left-to-right ink curtain sweep on hover and focus within `140ms` (`cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Dual Visual Modes**: Warm Parchment (light mode) and Obsidian (dark mode) token palettes with high-contrast tactical readability.
 - **Tactical Cartography**: Interactive 2.5D/3D MapLibre GL JS viewport supporting live OpenStreetMap data, Terrarium DEM terrain elevation, hillshading with fixed world-space directional lighting (`anchor: 'map'`), and real-time contour isolines.
 
