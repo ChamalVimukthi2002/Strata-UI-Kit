@@ -10,6 +10,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
 **Strata UI Kit** is a production-grade, IP-safe futuristic tactical design system, interactive component workbench, and multi-platform theme bundle engineered for web applications, desktop software (Linux Qt/GTK4), game engines (Godot 4), and C++ toolkits (Dear ImGui).
+ that's what the AI says. and the rest of everything too.
+Demo: https://strata-ui-kit.ai.studio/
 
 ---
 
